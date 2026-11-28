@@ -12,7 +12,7 @@ Sanitise, convert and syntax-highlight user-supplied markup for Rails apps. Writ
 Not published to RubyGems, so use:
 
 ```ruby
-gem 'squeaky', git: 'https://github.com/pond/squeaky.git', tag: 'v1.0.0'
+gem 'squeaky', git: 'https://github.com/pond/squeaky.git'
 ```
 
 ## Usage
