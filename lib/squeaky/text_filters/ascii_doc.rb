@@ -25,6 +25,7 @@ module Squeaky
     #
     class AsciiDoc < HTMLPipeline::TextFilter
       ATTRIBUTES = {
+        'showtitle'          => 'true',   # Allow "= Foo" (H1) top-level output
         'source-highlighter' => 'rouge',
         'rouge-css'          => 'class'   # CSS classes, not inline style attributes
       }.freeze
