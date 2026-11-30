@@ -80,14 +80,13 @@ module Squeaky
       attributes: {
         "a"          => ["href"],
         "blockquote" => ["cite"],
+        "code"       => ["data-lang"], # (Asciidoctor uses this for syntax highlighting)
         "del"        => ["cite"],
-        "div"        => ["id", "name", "class", "itemscope", "itemtype"],
+        "div"        => ["name", "itemscope", "itemtype"],
         "img"        => ["src", "longdesc", "loading", "alt"],
         "ins"        => ["cite"],
         "q"          => ["cite"],
         "source"     => ["srcset"],
-        "span"       => ["class"],
-        "table"      => ["class"],
         all: [
           "abbr",
           "accept-charset",

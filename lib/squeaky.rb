@@ -20,6 +20,7 @@ require_relative 'squeaky/text_filters/ascii_doc'
 require_relative 'squeaky/text_filters/table_class_marker'
 require_relative 'squeaky/text_filters/auto_link'
 
+require_relative 'squeaky/node_filters/ascii_doc_source_wrapper'
 require_relative 'squeaky/node_filters/rouge_class_remap'
 require_relative 'squeaky/node_filters/table_class'
 require_relative 'squeaky/node_filters/footnote'
@@ -114,11 +115,12 @@ module Squeaky
         text_filters << TextFilters::NormaliseLineEndings.new
         text_filters << TextFilters::AsciiDoc.new
 
-        # No TableClassMarker - AsciiDoc has native table roles
-        # No TableClass - Asciidoctor tables always have classes already, and
-        # its admonition blocks are "class-less" layout tables that must not
-        # get the default data-table classes which TableClass would add
+        # * No TableClassMarker - AsciiDoc has native table roles.
+        # * No TableClass - Asciidoctor tables always have classes already, and
+        #   its admonition blocks are "class-less" layout tables that must not
+        #   get the default data-table classes which TableClass would add.
         #
+        node_filters << NodeFilters::AsciiDocSourceWrapper.new
         node_filters << NodeFilters::RougeClassRemap.new
 
       else

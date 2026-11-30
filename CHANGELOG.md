@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+Make AsciiDoc's syntax highlighted output compatible with Commonmarker's.
+
 ## 1.0.1
 
 Allow H1 start-of-document titles with AsciiDoc even though it's often used

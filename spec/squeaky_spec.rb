@@ -206,6 +206,19 @@ RSpec.describe Squeaky do
       expect(html).to include('keyword control')
     end
 
+    it 'wraps highlighted code in a rouge source span with the language class' do
+      html = described_class.process("[source,ruby]\n----\ndef foo; end\n----\n", engine: asciidoc)
+
+      expect(html).to include('<pre class="rouge highlight"><code data-lang="ruby"><span class="rouge source ruby">')
+      expect(html).to include('keyword control')
+    end
+
+    it 'leaves unhighlighted listing blocks without a rouge source wrapper' do
+      html = described_class.process("----\ndef foo; end\n----\n", engine: asciidoc)
+
+      expect(html).not_to include('rouge source')
+    end
+
     it 'does not process include directives' do
       html = described_class.process("include::/etc/passwd[]\n", engine: asciidoc)
 
