@@ -250,6 +250,16 @@ RSpec.describe Squeaky do
       end
     end
 
+    it 'adds a suffix to the footnotes container ID when one is provided' do
+      html = described_class.process(
+        "Some claim.footnote:[First note.]\n",
+        engine: asciidoc,
+        footnote_id_sfx: 'XX'
+      )
+
+      expect(html).to include('id="footnotesXX"')
+    end
+
     context 'when sanitising' do
       let(:html) { described_class.process(text, engine: asciidoc, footnote_id_sfx: 'XX') }
 

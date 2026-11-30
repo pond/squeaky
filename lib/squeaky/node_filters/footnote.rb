@@ -18,6 +18,10 @@ module Squeaky
     #     <sup class="footnote">[<a id="_footnoteref_1" class="footnote" href="#_footnotedef_1">1</a>]</sup>
     #     <div class="footnote" id="_footnotedef_1"><a href="#_footnoteref_1">1</a>. ...</div>
     #
+    # ...with the Asciidoctor footnotes section wrapped in:
+    #
+    #     <div id="footnotes">...</div>
+    #
     # Appends a suffix to those ids and hrefs so that several pieces of content
     # on one page don't clash. Matches on the id/href values rather than on
     # element names or classes, as the sanitiser may strip "class" before node
@@ -27,12 +31,13 @@ module Squeaky
       attr_accessor :fn_id_sfx
 
       # Regex (as a String) of id/href values, without any leading "#", that
-      # footnote references and definitions use.
+      # footnote references, definitions, and the Asciidoctor container use.
       #
       FOOTNOTE_NAMES = [
         'fnr?\d+',                  # Textile:  "fn30", "fnr30"
         'fn(?:ref)?-\d+(?:-\d+)*',  # Markdown: "fn-30", "fnref-30" and "fnref-30-2" for a 2nd reference to a footnote
         '_footnote(?:ref|def)_\d+', # AsciiDoc: "_footnoteref_30", "_footnotedef_30"
+        'footnotes',                # AsciiDoc: <div id="footnotes"> container
       ].join('|').freeze
 
       FOOTNOTE_ID_REGEXP   = /\A(?:#{FOOTNOTE_NAMES})\z/
