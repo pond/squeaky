@@ -306,6 +306,10 @@ RSpec.describe Squeaky do
       expectations.each do | engine, result |
         expect(Squeaky.human_name(engine)).to eq(result)
       end
+
+      expectations.each do | engine, result |
+        expect(Squeaky.human_name(engine.to_sym)).to eq(result)
+      end
     end
   end
 end

@@ -167,14 +167,16 @@ module Squeaky
   end
 
   # Very simple function that returns the human-readable, properly capitalised
-  # equivalent of the given engine (a MARKUP_ENGINE_... value)/
+  # equivalent of the given engine - a MARKUP_ENGINE_... value expressed as a
+  # String or Symbol.
   #
   def self.human_name(engine)
-    case engine
+    string_engine = engine.to_s
+    case string_engine
       when MARKUP_ENGINE_ASCIIDOC
         return "AsciiDoc"
       else
-        return engine.capitalize()
+        return string_engine.capitalize()
     end
   end
 end
