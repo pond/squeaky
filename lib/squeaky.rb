@@ -49,6 +49,11 @@ module Squeaky
   MARKUP_ENGINE_MARKDOWN = 'markdown'
   MARKUP_ENGINE_TEXTILE  = 'textile'
   MARKUP_ENGINE_ASCIIDOC = 'asciidoc'
+  MARKUP_ENGINES = [
+    MARKUP_ENGINE_TEXTILE,
+    MARKUP_ENGINE_MARKDOWN,
+    MARKUP_ENGINE_ASCIIDOC,
+  ]
 
   # Public, ActiveRecord-independent entry point. Builds and runs the pipeline
   # for the given options. Returns the sanitised HTML string.
