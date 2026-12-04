@@ -165,4 +165,16 @@ module Squeaky
   def self.sanitize(text, autolink: false)
     process(text, autolink: autolink)
   end
+
+  # Very simple function that returns the human-readable, properly capitalised
+  # equivalent of the given engine (a MARKUP_ENGINE_... value)/
+  #
+  def self.human_name(engine)
+    case engine
+      when MARKUP_ENGINE_ASCIIDOC
+        return "AsciiDoc"
+      else
+        return engine.capitalize()
+    end
+  end
 end

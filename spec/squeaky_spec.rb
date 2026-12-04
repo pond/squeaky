@@ -290,4 +290,22 @@ RSpec.describe Squeaky do
         .to eq(described_class.process('<p>x</p><script></script>'))
     end
   end
+
+  describe 'helpers' do
+    it '.human_name' do
+      expectations = {
+        Squeaky::MARKUP_ENGINE_TEXTILE  => 'Textile',
+        Squeaky::MARKUP_ENGINE_MARKDOWN => 'Markdown',
+        Squeaky::MARKUP_ENGINE_ASCIIDOC => 'AsciiDoc',
+      }
+
+      # This will fail if the above mapping needs to be updated.
+      #
+      expect expectations.keys.sort() == Squeaky::MARKUP_ENGINES.sort()
+
+      expectations.each do | engine, result |
+        expect(Squeaky.human_name(engine)).to eq(result)
+      end
+    end
+  end
 end
