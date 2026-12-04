@@ -199,6 +199,33 @@ RSpec.describe Squeaky do
       expect(html).not_to include('listing horizontal')
     end
 
+    it 'maps Asciidoctor table classes onto ours' do
+      table = "[%autowidth,frame=none,stripes=even]\n|===\n| A | B\n\n| 1 | 2\n|===\n"
+      html  = described_class.process(table, engine: asciidoc)
+      tag   = html[/<table[^>]*>/]
+
+      expect(tag).to include('borderless', 'striped', 'listing')
+      expect(tag).not_to include('tableblock')
+      expect(tag).not_to include('frame-none')
+      expect(tag).not_to include('stripes-even')
+      expect(tag).not_to include('fit-content')
+    end
+
+    it 'maps the default frame, drops stretch and leaves other classes alone' do
+      table = "[.mine]\n|===\n| A | B\n\n| 1 | 2\n|===\n"
+      tag   = described_class.process(table, engine: asciidoc)[/<table[^>]*>/]
+
+      expect(tag).to include('bordered', 'grid-all', 'mine')
+      expect(tag).not_to include('stretch')
+      expect(tag).not_to include('frame-all')
+    end
+
+    it 'leaves class-less admonition tables alone' do
+      html = described_class.process('NOTE: Mind the gap.', engine: asciidoc)
+
+      expect(html[/<table[^>]*>/]).to eq('<table>')
+    end
+
     it 'highlights source blocks, remapping the Rouge classes' do
       html = described_class.process("[source,ruby]\n----\ndef foo; end\n----\n", engine: asciidoc)
 

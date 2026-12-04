@@ -18,7 +18,9 @@ module Squeaky
     #   Attributes passed through the API cannot be overridden by the document.
     #
     # * Table classes are native: "[.foo.bar]" above a table adds those roles
-    #   to its class attribute, so TextFilters::TableClassMarker isn't used.
+    #   to its class attribute, so TextFilters::TableClassMarker isn't used,
+    #   but Asciidoctor's own special table classes are mapped via
+    #   `AsciiDocTableClass`), e.g. `frame-all` becomes `bordered`.
     #
     # * No standalone/header/footer output: converting a String gives just the
     #   document body (and any block containing the footnotes).
